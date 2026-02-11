@@ -25,34 +25,67 @@ const EDGES = NODES.slice(1).map((to, i) => ({
 }));
 
 function FlowingEdge({ x1, y1, x2, y2, delay, id }: typeof EDGES[0]) {
+  // Compute path length for proper dash sizing
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.sqrt(dx * dx + dy * dy);
+  // Trail is ~20% of the line length
+  const trail = len * 0.2;
+  const gap = len - trail;
+
   return (
     <g>
-      {/* Base line */}
+      {/* Dim base line (always visible between dots) */}
       <line
         x1={x1} y1={y1} x2={x2} y2={y2}
-        stroke="rgba(99,102,241,0.08)"
-        strokeWidth="0.4"
+        stroke="rgba(99,102,241,0.06)"
+        strokeWidth="0.3"
       />
-      {/* Flowing light line */}
+      {/* Traveling light packet: a short bright dash moves from (x1,y1) to (x2,y2) */}
       <motion.line
         x1={x1} y1={y1} x2={x2} y2={y2}
         stroke={`url(#${id}-grad)`}
-        strokeWidth="0.6"
-        strokeDasharray="4 8"
-        initial={{ strokeDashoffset: 12 }}
-        animate={{ strokeDashoffset: 0 }}
+        strokeWidth="0.8"
+        strokeLinecap="round"
+        strokeDasharray={`${trail} ${gap}`}
+        initial={{ strokeDashoffset: trail }}
+        animate={{ strokeDashoffset: -(gap + trail) }}
         transition={{
-          duration: 2,
+          duration: 2.2,
           delay,
           repeat: Infinity,
-          ease: "linear",
+          ease: [0.4, 0, 0.2, 1],
+          repeatDelay: 0.6,
         }}
+      />
+      {/* Glow layer behind the packet */}
+      <motion.line
+        x1={x1} y1={y1} x2={x2} y2={y2}
+        stroke={`url(#${id}-glow)`}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeDasharray={`${trail} ${gap}`}
+        initial={{ strokeDashoffset: trail }}
+        animate={{ strokeDashoffset: -(gap + trail) }}
+        transition={{
+          duration: 2.2,
+          delay,
+          repeat: Infinity,
+          ease: [0.4, 0, 0.2, 1],
+          repeatDelay: 0.6,
+        }}
+        opacity={0.3}
       />
       <defs>
         <linearGradient id={`${id}-grad`} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
-          <stop offset="0%" stopColor="rgba(99,102,241,0.6)" />
-          <stop offset="50%" stopColor="rgba(139,92,246,0.3)" />
-          <stop offset="100%" stopColor="rgba(99,102,241,0)" />
+          <stop offset="0%" stopColor="rgba(99,102,241,0)" />
+          <stop offset="30%" stopColor="rgba(129,120,246,0.8)" />
+          <stop offset="100%" stopColor="rgba(99,102,241,0.9)" />
+        </linearGradient>
+        <linearGradient id={`${id}-glow`} x1={`${x1}%`} y1={`${y1}%`} x2={`${x2}%`} y2={`${y2}%`}>
+          <stop offset="0%" stopColor="rgba(99,102,241,0)" />
+          <stop offset="40%" stopColor="rgba(129,120,246,0.3)" />
+          <stop offset="100%" stopColor="rgba(99,102,241,0.4)" />
         </linearGradient>
       </defs>
     </g>
