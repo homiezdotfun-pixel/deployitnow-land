@@ -47,7 +47,7 @@ export default function LogicEngine() {
   const [activeTab, setActiveTab] = useState<"before" | "after">("before");
 
   return (
-    <section className="relative px-6 py-32">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-32">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={ref}
@@ -105,30 +105,30 @@ export default function LogicEngine() {
           transition={{ delay: 0.3 }}
         >
           {/* Tab bar */}
-          <div className="flex items-center gap-2 px-5 py-3 border-b border-white/5">
-            <div className="flex gap-1.5">
+          <div className="flex items-center gap-2 px-3 sm:px-5 py-3 border-b border-white/5">
+            <div className="flex gap-1.5 shrink-0">
               <div className="w-3 h-3 rounded-full bg-white/10" />
               <div className="w-3 h-3 rounded-full bg-white/10" />
               <div className="w-3 h-3 rounded-full bg-white/10" />
             </div>
-            <span className="text-xs text-white/30 font-mono ml-2">
+            <span className="text-[10px] sm:text-xs text-white/30 font-mono ml-2 truncate">
               {activeTab === "before"
                 ? ".github/workflows/deploy.yml"
                 : "deployit.config.json"}
             </span>
             {activeTab === "before" && (
-              <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/10">
+              <span className="ml-auto text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/10 whitespace-nowrap hidden sm:inline">
                 63 lines • 3 providers • manual secrets
               </span>
             )}
             {activeTab === "after" && (
-              <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/10">
+              <span className="ml-auto text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/10 whitespace-nowrap hidden sm:inline">
                 5 lines • auto-orchestrated
               </span>
             )}
           </div>
 
-          <div className="p-6 font-mono text-sm min-h-[380px]">
+          <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm min-h-[300px] sm:min-h-[380px] overflow-x-auto">
             {activeTab === "before" ? (
               <pre className="text-white/40 leading-relaxed whitespace-pre-wrap">
                 <code>{YAML_CODE}</code>

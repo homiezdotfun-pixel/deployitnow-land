@@ -49,7 +49,7 @@ export default function Features() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="relative px-6 py-32">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-32">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={ref}

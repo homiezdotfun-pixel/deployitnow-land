@@ -25,7 +25,7 @@ export default function Calculator() {
   }, [traffic]);
 
   return (
-    <section className="relative px-6 py-32" id="calculator">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="calculator">
       <div className="max-w-3xl mx-auto">
         <motion.div
           ref={ref}
@@ -42,7 +42,7 @@ export default function Calculator() {
         </motion.div>
 
         <motion.div
-          className="glass-card p-8"
+          className="glass-card p-5 sm:p-8"
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 }}
@@ -103,15 +103,17 @@ export default function Calculator() {
           </div>
 
           {/* Savings */}
-          <div className="flex items-center justify-center gap-3 py-4 rounded-xl bg-gradient-to-r from-indigo-500/5 to-violet-500/5 border border-indigo-500/10">
-            <TrendingDown className="w-5 h-5 text-indigo-400" />
-            <span className="text-lg font-medium">
-              Save{" "}
-              <span className="text-indigo-400 font-mono">
-                ${costs.savings}
-              </span>{" "}
-              /month
-            </span>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 py-4 rounded-xl bg-gradient-to-r from-indigo-500/5 to-violet-500/5 border border-indigo-500/10">
+            <div className="flex items-center gap-2">
+              <TrendingDown className="w-5 h-5 text-indigo-400" />
+              <span className="text-base sm:text-lg font-medium">
+                Save{" "}
+                <span className="text-indigo-400 font-mono">
+                  ${costs.savings}
+                </span>{" "}
+                /month
+              </span>
+            </div>
             <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300">
               {costs.percent}% less
             </span>

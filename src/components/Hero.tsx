@@ -67,8 +67,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-16">
-      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20 sm:pt-24 pb-12 sm:pb-16">
+      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Left: Copy */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -80,7 +80,7 @@ export default function Hero() {
             Now in Public Beta
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05]">
             The Cloud,
             <br />
             Autonomously{" "}
@@ -90,17 +90,17 @@ export default function Hero() {
             <span className="typewriter-cursor text-indigo-400">|</span>
           </h1>
 
-          <p className="mt-6 text-lg text-white/50 leading-relaxed max-w-lg">
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-lg">
             deployit.now scans your repository, calculates global latency, and
             deploys to the fastest, cheapest target — instantly. Vercel speed,
             Railway power, Cloudflare prices.
           </p>
 
-          <div className="mt-10 flex items-center gap-4">
-            <button className="cta-button cta-pulse group px-8 py-4 rounded-xl text-sm font-medium text-white transition-transform hover:scale-105 cursor-pointer">
+          <div className="mt-8 sm:mt-10 flex items-center gap-4">
+            <button className="cta-button cta-pulse group px-5 sm:px-8 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-medium text-white transition-transform hover:scale-105 cursor-pointer">
               <span className="flex items-center gap-2">
                 Optimize My Stack — $19.99/mo
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 hidden sm:block" />
               </span>
             </button>
           </div>
@@ -131,7 +131,7 @@ export default function Hero() {
             </div>
 
             {/* Terminal body */}
-            <div className="p-5 font-mono text-sm space-y-1.5 min-h-[320px]">
+            <div className="p-3 sm:p-5 font-mono text-xs sm:text-sm space-y-1.5 min-h-[280px] sm:min-h-[320px] overflow-x-auto">
               {SCAN_LINES.slice(0, visibleLines).map((line, i) => (
                 <motion.div
                   key={i}

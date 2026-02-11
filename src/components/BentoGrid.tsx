@@ -22,7 +22,7 @@ function LatencyMap() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <div ref={ref} className="relative h-64 w-full overflow-hidden">
+    <div ref={ref} className="relative h-48 sm:h-56 lg:h-64 w-full overflow-hidden">
       {/* Grid lines */}
       <div className="absolute inset-0 opacity-[0.03]"
         style={{
@@ -156,33 +156,33 @@ function SecretSync() {
   ];
 
   return (
-    <div ref={ref} className="flex items-center justify-between gap-2 py-8">
+    <div ref={ref} className="flex items-center justify-center gap-3 sm:gap-4 py-6">
       {steps.map((step, i) => (
-        <div key={i} className="flex items-center gap-2">
+        <div key={i} className="flex items-center gap-3 sm:gap-4">
           <motion.div
-            className="flex flex-col items-center gap-2"
+            className="flex flex-col items-center gap-1.5"
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: i * 0.3, duration: 0.5 }}
           >
             <div
-              className={`w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`}
+              className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center text-white text-[10px] sm:text-xs font-bold shadow-lg shrink-0`}
             >
               {step.icon}
             </div>
-            <span className="text-[10px] text-white/40 text-center leading-tight max-w-[72px]">
+            <span className="text-[9px] sm:text-[10px] text-white/40 text-center leading-tight max-w-[60px] sm:max-w-[72px]">
               {step.label}
             </span>
           </motion.div>
 
           {i < steps.length - 1 && (
             <motion.div
-              className="flex items-center -mt-5"
+              className="flex items-center -mt-4"
               initial={{ opacity: 0, scaleX: 0 }}
               animate={inView ? { opacity: 1, scaleX: 1 } : {}}
               transition={{ delay: i * 0.3 + 0.2, duration: 0.4 }}
             >
-              <div className="w-8 h-px bg-gradient-to-r from-white/20 to-white/5" />
+              <div className="w-4 sm:w-8 h-px bg-gradient-to-r from-white/20 to-white/5" />
               <div className="w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-l-[5px] border-l-white/20" />
             </motion.div>
           )}
@@ -197,7 +197,7 @@ export default function BentoGrid() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="relative px-6 py-32" id="features">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="features">
       <div className="max-w-6xl mx-auto">
         <motion.div
           ref={ref}
@@ -215,10 +215,10 @@ export default function BentoGrid() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Card 1: Latency Map */}
           <motion.div
-            className="glass-card p-6 transition-all duration-300"
+            className="glass-card p-5 sm:p-6 transition-all duration-300 sm:col-span-2 lg:col-span-1"
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
@@ -238,7 +238,7 @@ export default function BentoGrid() {
 
           {/* Card 2: Cost Comparison */}
           <motion.div
-            className="glass-card p-6 transition-all duration-300"
+            className="glass-card p-5 sm:p-6 transition-all duration-300"
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
@@ -258,7 +258,7 @@ export default function BentoGrid() {
 
           {/* Card 3: Secret Injection */}
           <motion.div
-            className="glass-card p-6 transition-all duration-300"
+            className="glass-card p-5 sm:p-6 transition-all duration-300"
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3 }}
@@ -274,9 +274,9 @@ export default function BentoGrid() {
               your deployments. Zero config.
             </p>
             <SecretSync />
-            <div className="mt-2 p-3 rounded-lg bg-white/[0.02] border border-white/5 font-mono text-xs text-white/30">
+            <div className="mt-2 p-3 rounded-lg bg-white/[0.02] border border-white/5 font-mono text-[10px] sm:text-xs text-white/30 overflow-hidden text-ellipsis">
               <span className="text-violet-400">DATABASE_URL</span>=
-              <span className="text-white/15">postgresql://****@neon.tech/prod</span>
+              <span className="text-white/15 break-all">postgresql://****@neon.tech/prod</span>
             </div>
           </motion.div>
         </div>

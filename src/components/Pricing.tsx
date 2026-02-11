@@ -23,7 +23,7 @@ export default function Pricing() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="relative px-6 py-32" id="pricing">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="pricing">
       <div className="max-w-lg mx-auto">
         <motion.div
           ref={ref}
@@ -40,7 +40,7 @@ export default function Pricing() {
         </motion.div>
 
         <motion.div
-          className="relative glass-card p-8 text-center overflow-hidden"
+          className="relative glass-card p-6 sm:p-8 text-center overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 }}
@@ -53,7 +53,7 @@ export default function Pricing() {
           </div>
 
           <div className="flex items-baseline justify-center gap-1 mb-2">
-            <span className="text-5xl font-bold tracking-tight">$19.99</span>
+            <span className="text-4xl sm:text-5xl font-bold tracking-tight">$19.99</span>
             <span className="text-white/30 text-lg">/mo</span>
           </div>
 
