@@ -150,7 +150,7 @@ function PulseNode({ city, x, y, basePing, delay }: (typeof NODE_DATA)[0]) {
 
 function LatencyMap() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <div ref={ref} className="relative h-44 sm:h-52 lg:h-56 w-full overflow-hidden rounded-xl mt-1">
@@ -195,7 +195,7 @@ function AnimatedCounter({ target, inView }: { target: number; inView: boolean }
 
 function CostComparison() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <div ref={ref} className="space-y-5 mt-1">
@@ -349,7 +349,7 @@ function TypewriterCode({ inView }: { inView: boolean }) {
 
 function SecretSync() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <div ref={ref} className="py-3 sm:py-5 space-y-4 mt-1">
@@ -469,7 +469,7 @@ function GlassCard({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   // Tilt on hover
   const mouseX = useMotionValue(0);
@@ -529,7 +529,7 @@ function GlassCard({
 
 export default function BentoGrid() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="features">

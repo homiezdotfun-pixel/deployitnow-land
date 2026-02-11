@@ -46,10 +46,10 @@ const FEATURES = [
 
 export default function Features() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="relative px-4 sm:px-6 py-20 sm:py-32">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-28">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={ref}
@@ -60,7 +60,7 @@ export default function Features() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Everything you need to ship faster
           </h2>
-          <p className="mt-4 text-white/40 max-w-md mx-auto">
+          <p className="mt-4 text-white/35 max-w-md mx-auto">
             Four autonomous systems that replace your entire DevOps pipeline.
           </p>
         </motion.div>
@@ -69,7 +69,7 @@ export default function Features() {
           {FEATURES.map((feature, i) => (
             <motion.div
               key={feature.title}
-              className="glass-card p-6 group transition-all duration-300 hover:scale-[1.02]"
+              className="glass-card p-6 group"
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1 }}

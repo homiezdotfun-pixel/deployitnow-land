@@ -43,11 +43,11 @@ const DEPLOYIT_CODE = `{
 
 export default function LogicEngine() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
   const [activeTab, setActiveTab] = useState<"before" | "after">("before");
 
   return (
-    <section className="relative px-4 sm:px-6 py-20 sm:py-32">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-28">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={ref}
@@ -58,7 +58,7 @@ export default function LogicEngine() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Before vs. After
           </h2>
-          <p className="mt-4 text-white/40 max-w-md mx-auto">
+          <p className="mt-4 text-white/35 max-w-md mx-auto">
             Replace 200 lines of CI/CD config with a single deployment
             manifest.
           </p>

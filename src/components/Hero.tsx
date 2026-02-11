@@ -75,7 +75,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-white/60 mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-white/50 mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Now in Public Beta
           </div>
@@ -90,7 +90,7 @@ export default function Hero() {
             <span className="typewriter-cursor text-indigo-400">|</span>
           </h1>
 
-          <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/50 leading-relaxed max-w-lg">
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/35 leading-relaxed max-w-lg">
             deployit.now scans your repository, calculates global latency, and
             deploys to the fastest, cheapest target — instantly. Vercel speed,
             Railway power, Cloudflare prices.
@@ -105,7 +105,7 @@ export default function Hero() {
             </button>
           </div>
 
-          <p className="mt-4 text-xs text-white/30">
+          <p className="mt-4 text-xs text-white/20">
             No credit card required. Cancel anytime.
           </p>
         </motion.div>
@@ -141,13 +141,13 @@ export default function Hero() {
                   className={`flex items-start gap-2 ${
                     line.text.startsWith("✓")
                       ? "text-emerald-400"
-                      : "text-white/60"
+                      : "text-white/50"
                   }`}
                 >
                   {line.text.startsWith("✓") ? (
                     <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                   ) : (
-                    <span className="text-white/20 select-none">$</span>
+                    <span className="text-white/15 select-none">$</span>
                   )}
                   <span>{line.text.replace("✓ ", "")}</span>
                 </motion.div>

@@ -20,10 +20,10 @@ const FEATURES = [
 
 export default function Pricing() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="pricing">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-28" id="pricing">
       <div className="max-w-lg mx-auto">
         <motion.div
           ref={ref}
@@ -34,7 +34,7 @@ export default function Pricing() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             One plan. No surprises.
           </h2>
-          <p className="mt-4 text-white/40">
+          <p className="mt-4 text-white/35">
             Everything included. Pay less than what you'll save.
           </p>
         </motion.div>
@@ -54,10 +54,10 @@ export default function Pricing() {
 
           <div className="flex items-baseline justify-center gap-1 mb-2">
             <span className="text-4xl sm:text-5xl font-bold tracking-tight">$19.99</span>
-            <span className="text-white/30 text-lg">/mo</span>
+            <span className="text-white/20 text-lg">/mo</span>
           </div>
 
-          <p className="text-sm text-white/30 mb-8">
+          <p className="text-sm text-white/20 mb-8">
             Pays for itself in the first week
           </p>
 
@@ -73,7 +73,7 @@ export default function Pricing() {
                 <div className="p-1 rounded-md bg-indigo-500/10">
                   <feature.icon className="w-3.5 h-3.5 text-indigo-400" />
                 </div>
-                <span className="text-sm text-white/60">{feature.text}</span>
+                <span className="text-sm text-white/50">{feature.text}</span>
               </motion.div>
             ))}
           </div>

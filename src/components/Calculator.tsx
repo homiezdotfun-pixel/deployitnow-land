@@ -6,7 +6,7 @@ import { Calculator as CalcIcon, TrendingDown } from "lucide-react";
 
 export default function Calculator() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
   const [traffic, setTraffic] = useState(250); // in thousands
 
   const costs = useMemo(() => {
@@ -25,7 +25,7 @@ export default function Calculator() {
   }, [traffic]);
 
   return (
-    <section className="relative px-4 sm:px-6 py-20 sm:py-32" id="calculator">
+    <section className="relative px-4 sm:px-6 py-20 sm:py-28" id="calculator">
       <div className="max-w-3xl mx-auto">
         <motion.div
           ref={ref}
@@ -36,7 +36,7 @@ export default function Calculator() {
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             See what you'll save
           </h2>
-          <p className="mt-4 text-white/40 max-w-md mx-auto">
+          <p className="mt-4 text-white/35 max-w-md mx-auto">
             Drag the slider to see real savings based on your monthly traffic.
           </p>
         </motion.div>
@@ -50,7 +50,7 @@ export default function Calculator() {
           {/* Slider */}
           <div className="mb-8">
             <div className="flex justify-between items-center mb-3">
-              <label className="text-sm text-white/50">Monthly Requests</label>
+              <label className="text-sm text-white/35">Monthly Requests</label>
               <span className="text-sm font-mono text-indigo-400">
                 {traffic}K
               </span>
@@ -83,8 +83,8 @@ export default function Calculator() {
           {/* Cost comparison */}
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-              <div className="text-xs text-white/30 mb-1">Single Provider</div>
-              <div className="text-2xl font-semibold text-white/60 font-mono">
+              <div className="text-xs text-white/20 mb-1">Single Provider</div>
+              <div className="text-2xl font-semibold text-white/50 font-mono">
                 ${costs.vercel}
               </div>
               <div className="text-[10px] text-white/20 mt-1">per month</div>

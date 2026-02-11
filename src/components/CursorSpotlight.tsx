@@ -1,43 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function CursorSpotlight() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      if (!visible) setVisible(true);
-    };
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
+    const el = ref.current;
+    if (!el) return;
 
-    window.addEventListener("mousemove", handleMove);
-    document.addEventListener("mouseleave", handleLeave);
-    document.addEventListener("mouseenter", handleEnter);
+    const move = (e: MouseEvent) => {
+      el.style.setProperty("--cx", `${e.clientX}px`);
+      el.style.setProperty("--cy", `${e.clientY}px`);
+      el.style.opacity = "1";
+    };
+    const hide = () => { el.style.opacity = "0"; };
+    const show = () => { el.style.opacity = "1"; };
+
+    window.addEventListener("mousemove", move, { passive: true });
+    document.addEventListener("mouseleave", hide);
+    document.addEventListener("mouseenter", show);
     return () => {
-      window.removeEventListener("mousemove", handleMove);
-      document.removeEventListener("mouseleave", handleLeave);
-      document.removeEventListener("mouseenter", handleEnter);
+      window.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseleave", hide);
+      document.removeEventListener("mouseenter", show);
     };
-  }, [visible]);
+  }, []);
 
-  return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[1] transition-opacity duration-300"
-      style={{ opacity: visible ? 1 : 0 }}
-    >
-      <div
-        className="absolute w-[600px] h-[600px] rounded-full"
-        style={{
-          left: pos.x - 300,
-          top: pos.y - 300,
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.04) 0%, transparent 70%)",
-        }}
-      />
-    </div>
-  );
+  return <div ref={ref} className="cursor-spotlight" style={{ opacity: 0 }} aria-hidden />;
 }

@@ -7,25 +7,25 @@ export default function Footer() {
     <footer className="relative border-t border-white/5 px-4 sm:px-6 py-6 sm:py-8">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-6">
-          <span className="text-sm font-medium text-white/60">
+          <span className="text-sm font-medium text-white/50">
             deployit.now
           </span>
-          <nav className="flex items-center gap-5 text-xs text-white/30">
+          <nav className="flex items-center gap-5 text-xs text-white/25">
             <a
               href="#"
-              className="hover:text-white/60 transition-colors"
+              className="hover:text-white/50 transition-colors"
             >
               Docs
             </a>
             <a
               href="#"
-              className="hover:text-white/60 transition-colors"
+              className="hover:text-white/50 transition-colors"
             >
               Privacy
             </a>
             <a
               href="#"
-              className="hover:text-white/60 transition-colors"
+              className="hover:text-white/50 transition-colors"
             >
               Twitter
             </a>

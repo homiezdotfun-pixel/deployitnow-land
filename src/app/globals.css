@@ -3,43 +3,32 @@
 @theme {
   --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, monospace;
-  --color-glass: rgba(255, 255, 255, 0.05);
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-glass-hover: rgba(255, 255, 255, 0.08);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ─── Base ─────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
 
 body {
-  background: #000000;
-  color: #ffffff;
+  background: #000;
+  color: #fff;
   font-family: var(--font-geist);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Grain texture overlay */
+/* ─── Grain (perf: single 100% layer, reduced opacity) ─────── */
 .grain::before {
   content: "";
   position: fixed;
-  top: -50%;
-  left: -50%;
-  right: -50%;
-  bottom: -50%;
-  width: 200%;
-  height: 200%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
-/* Shimmer / conic gradient border animation */
-@keyframes conic-spin {
-  from { --conic-angle: 0deg; }
-  to { --conic-angle: 360deg; }
-}
-
+/* ─── CTA Button ───────────────────────────────────────────────── */
 @property --conic-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -50,7 +39,6 @@ body {
   position: relative;
   z-index: 1;
 }
-
 .cta-button::before {
   content: "";
   position: absolute;
@@ -60,7 +48,6 @@ body {
   z-index: -1;
   animation: conic-spin 3s linear infinite;
 }
-
 .cta-button::after {
   content: "";
   position: absolute;
@@ -69,115 +56,89 @@ body {
   background: #000;
   z-index: -1;
 }
-
-/* Pulse animation for CTA */
+@keyframes conic-spin {
+  to { --conic-angle: 360deg; }
+}
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0); }
-  50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.4); }
+  0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0); }
+  50% { box-shadow: 0 0 28px rgba(99,102,241,0.35); }
 }
+.cta-pulse { animation: pulse-glow 5s ease-in-out infinite; }
 
-.cta-pulse {
-  animation: pulse-glow 5s ease-in-out infinite;
-}
-
-/* Typewriter cursor */
+/* ─── Typewriter cursor ────────────────────────────────────────── */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+.typewriter-cursor { animation: blink 0.8s ease-in-out infinite; }
 
-.typewriter-cursor {
-  animation: blink 0.8s ease-in-out infinite;
-}
+/* ─── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-/* Glass card (generic) */
+/* ─── Unified Glass Card ──────────────────────────────────────── */
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: 16px;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 32px -8px rgba(99,102,241,0.1);
 }
 
 /* ─── Bento Grid ───────────────────────────────────────────────── */
-
-/* Outer container — gradient border wrapper */
 .bento-container {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
-    rgba(99, 102, 241, 0.06) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 50%, rgba(99,102,241,0.04) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
-/* Circuit-board trace pattern */
 .circuit-bg {
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
   background-size: 32px 32px, 64px 64px, 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
 }
 
-/* Feature card — glassmorphism with gradient border + inner glow */
+/* Feature card (bento cards) */
 .feature-card {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid transparent;
-  border-image: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.03) 40%,
-    transparent 100%
-  ) 1;
-  transition: background 0.4s, box-shadow 0.4s;
+  border-image: linear-gradient(160deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 40%, transparent 100%) 1;
+  transition: background 0.3s, box-shadow 0.3s;
   will-change: transform;
 }
-
 .feature-card:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255,255,255,0.055);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 8px 40px -8px rgba(99, 102, 241, 0.15),
-    0 0 60px -20px rgba(99, 102, 241, 0.08);
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 8px 32px -8px rgba(99,102,241,0.12);
 }
 
-/* Savings pill — glass-green with pulsing outer glow */
+/* Savings pill */
 .savings-pill {
-  background: rgba(52, 211, 153, 0.08);
-  border: 1px solid rgba(52, 211, 153, 0.2);
+  background: rgba(52,211,153,0.07);
+  border: 1px solid rgba(52,211,153,0.18);
   backdrop-filter: blur(8px);
   animation: savings-pulse 3s ease-in-out infinite;
 }
-
 @keyframes savings-pulse {
-  0%, 100% { box-shadow: 0 0 16px 2px rgba(52, 211, 153, 0.08); }
-  50% { box-shadow: 0 0 28px 6px rgba(52, 211, 153, 0.18); }
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(52,211,153,0.06); }
+  50% { box-shadow: 0 0 24px 5px rgba(52,211,153,0.15); }
 }
 
-/* Mesh gradient corners */
+/* ─── Mesh Gradient ────────────────────────────────────────────── */
 .mesh-gradient {
   position: fixed;
   inset: 0;
@@ -185,25 +146,44 @@ body {
   pointer-events: none;
   overflow: hidden;
 }
-
 .mesh-gradient::before {
   content: "";
   position: absolute;
   top: -20%;
   right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-  filter: blur(80px);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+  filter: blur(60px);
 }
-
 .mesh-gradient::after {
   content: "";
   position: absolute;
   bottom: -20%;
   left: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
-  filter: blur(80px);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+  filter: blur(60px);
+}
+
+/* ─── Cursor spotlight (perf: CSS vars, no React re-renders) ── */
+.cursor-spotlight {
+  --cx: 50vw;
+  --cy: 50vh;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.cursor-spotlight::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  left: var(--cx);
+  top: var(--cy);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(99,102,241,0.035) 0%, transparent 70%);
+  transition: opacity 0.3s;
 }
