@@ -102,7 +102,7 @@ body {
   border-radius: 3px;
 }
 
-/* Glass card */
+/* Glass card (generic) */
 .glass-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -113,6 +113,65 @@ body {
 .glass-card:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Bento Grid ───────────────────────────────────────────────── */
+
+/* Outer container — gradient border wrapper */
+.bento-container {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(99, 102, 241, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Circuit-board trace pattern */
+.circuit-bg {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* Individual bento card */
+.bento-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.bento-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 8px 40px -12px rgba(99, 102, 241, 0.12);
+}
+
+/* Savings pill — glass-green with outer glow */
+.savings-pill {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  box-shadow: 0 0 20px 2px rgba(52, 211, 153, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+/* Icon node inside bento cards */
+.bento-icon-node {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.bento-card:hover .bento-icon-node {
+  box-shadow: 0 0 12px 1px rgba(99, 102, 241, 0.08);
 }
 
 /* Mesh gradient corners */
